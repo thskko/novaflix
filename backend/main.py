@@ -48,9 +48,9 @@ async def features():
     return {
         "mobile_upload": True,
         "project_management": True,
-        "persistent_database": True,
-        "resumable_upload": False,
-        "speech_to_text": False,
+        "persistent_database": False,
+        "resumable_upload": True,
+        "speech_to_text": True,
         "recap_generation": False,
         "voice_generation": False,
         "subtitle_generation": False,
