@@ -41,6 +41,23 @@ def split_audio(audio_path, output_dir):
             "index": index,
             "file": str(chunk),
             "start_seconds": index * CHUNK_SECONDS,
+            "duration_seconds": min(
+                CHUNK_SECONDS,
+                max(0, round(
+                    float(subprocess.run(
+                        [
+                            "ffprobe", "-v", "error",
+                            "-show_entries", "format=duration",
+                            "-of", "default=noprint_wrappers=1:nokey=1",
+                            str(chunk)
+                        ],
+                        capture_output=True,
+                        text=True,
+                        check=True
+                    ).stdout.strip() or 0),
+                    3
+                ))
+            ),
             "size_bytes": chunk.stat().st_size
         })
 

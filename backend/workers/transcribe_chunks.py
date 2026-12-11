@@ -2,80 +2,138 @@ import json
 import os
 import sys
 import time
-import subprocess
+import uuid
 from pathlib import Path
 from urllib.request import Request, urlopen
 from urllib.error import HTTPError, URLError
 
-API_URL = "https://novaflix-api.onrender.com/api/transcribe"
+API_URL = os.getenv(
+    "NOVAFLIX_API_URL",
+    "https://novaflix-api.onrender.com"
+).rstrip("/") + "/api/transcribe-myanmar"
 
-def transcribe_chunk(chunk):
+MAX_RETRIES = 3
+
+
+def build_body(path):
+    boundary = "----NOVAFLIX" + uuid.uuid4().hex
+    data = Path(path).read_bytes()
+    filename = Path(path).name
+
+    body = (
+        f"--{boundary}\r\n"
+        f'Content-Disposition: form-data; name="file"; filename="{filename}"\r\n'
+        "Content-Type: audio/wav\r\n\r\n"
+    ).encode() + data + f"\r\n--{boundary}--\r\n".encode()
+
+    return boundary, body
+
+
+def transcribe_chunk(path):
+    boundary, body = build_body(path)
+
     request = Request(
         API_URL,
-        data=build_body(chunk),
+        data=body,
         headers={
-            "Content-Type": "multipart/form-data; boundary=" + BOUNDARY
+            "Content-Type": f"multipart/form-data; boundary={boundary}"
         },
         method="POST"
     )
 
-    with urlopen(request, timeout=180) as response:
-        return json.loads(response.read().decode("utf-8"))
+    last_error = None
 
-def build_body(path):
-    global BOUNDARY
-    BOUNDARY = "----NOVAFLIXOMEGA"
-
-    data = Path(path).read_bytes()
-    filename = Path(path).name
-
-    return (
-        f"--{BOUNDARY}\r\n"
-        f'Content-Disposition: form-data; name="file"; filename="{filename}"\r\n'
-        "Content-Type: audio/wav\r\n\r\n"
-    ).encode() + data + f"\r\n--{BOUNDARY}--\r\n".encode()
-
-def main(manifest_path):
-    manifest = json.loads(Path(manifest_path).read_text())
-    results = []
-
-    for chunk in manifest["chunks"]:
-        print(f"Transcribing chunk {chunk['index'] + 1}/{manifest['total_chunks']}")
-
+    for attempt in range(1, MAX_RETRIES + 1):
         try:
-            result = transcribe_chunk(chunk["file"])
+            with urlopen(request, timeout=360) as response:
+                result = json.loads(response.read().decode("utf-8"))
 
             if not result.get("success"):
                 raise RuntimeError(str(result))
 
-            results.append({
-                "index": chunk["index"],
-                "start_seconds": chunk["start_seconds"],
-                "text": result["transcription"]["text"],
-                "vtt": result["transcription"].get("vtt", ""),
-                "words": result["transcription"].get("words", []),
-                "model": result["transcription"].get("model")
-            })
+            transcription = result.get("transcription", {})
+            text = transcription.get("text", "").strip()
 
-            print("SUCCESS:", result["transcription"]["text"])
+            if not text:
+                raise RuntimeError("ASR returned empty transcription")
 
-        except Exception as error:
-            print("FAILED:", error)
-            sys.exit(1)
+            return {
+                "success": True,
+                "model": transcription.get("model"),
+                "text": text,
+                "status": transcription.get("status", "")
+            }
 
-    output = {
-        "total_chunks": len(results),
-        "results": results
-    }
+        except (HTTPError, URLError, TimeoutError, OSError, RuntimeError) as error:
+            last_error = error
+            print(
+                f"Attempt {attempt}/{MAX_RETRIES} failed: {error}",
+                flush=True
+            )
 
-    output_path = Path(manifest_path).parent / "transcript.json"
-    output_path.write_text(json.dumps(output, ensure_ascii=False, indent=2))
+            if attempt < MAX_RETRIES:
+                time.sleep(attempt * 5)
 
-    print("Saved:", output_path)
+    raise RuntimeError(f"Transcription failed: {last_error}")
+
+
+def main(manifest_path):
+    manifest_file = Path(manifest_path).resolve()
+    manifest = json.loads(
+        manifest_file.read_text(encoding="utf-8")
+    )
+
+    results = []
+
+    for chunk in manifest["chunks"]:
+        index = chunk["index"] + 1
+        total = manifest["total_chunks"]
+
+        print(
+            f"Transcribing Myanmar audio chunk {index}/{total}",
+            flush=True
+        )
+
+        result = transcribe_chunk(chunk["file"])
+
+        results.append({
+            "index": chunk["index"],
+            "start_seconds": chunk["start_seconds"],
+            "duration_seconds": chunk.get("duration_seconds"),
+            "text": result["text"],
+            "model": result["model"],
+            "status": result["status"],
+            "timestamps_available": False
+        })
+
+        print("SUCCESS:", result["text"], flush=True)
+
+        output = {
+            "success": True,
+            "language": "my",
+            "model": "freococo/myanmar_asr",
+            "total_chunks": len(results),
+            "completed": len(results),
+            "timestamps_available": False,
+            "results": results
+        }
+
+        output_path = manifest_file.parent / "transcript.json"
+        output_path.write_text(
+            json.dumps(output, ensure_ascii=False, indent=2),
+            encoding="utf-8"
+        )
+
+    print("Saved:", output_path, flush=True)
+
 
 if __name__ == "__main__":
     if len(sys.argv) != 2:
         print("Usage: python transcribe_chunks.py <manifest.json>")
         sys.exit(1)
 
-    main(sys.argv[1])
+    try:
+        main(sys.argv[1])
+    except Exception as error:
+        print("ERROR:", error, file=sys.stderr)
+        sys.exit(1)
