@@ -22,3 +22,8 @@ storage/outputs/*
 .env.*
 !.env.example
 backend/*.backup
+
+# Local analysis and test data
+storage/analysis/
+test.mp4
+test_video.mp4
