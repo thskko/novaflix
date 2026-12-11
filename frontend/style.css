@@ -1,0 +1,125 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #09090f;
+  color: #fff;
+  font-family: system-ui, sans-serif;
+}
+
+header {
+  text-align: center;
+  padding: 35px 15px;
+}
+
+header h1 {
+  font-size: 35px;
+  margin: 0;
+  letter-spacing: 3px;
+}
+
+header h1 span {
+  color: #e50914;
+}
+
+header p {
+  color: #888;
+  letter-spacing: 4px;
+  font-size: 10px;
+}
+
+main {
+  max-width: 550px;
+  margin: 20px auto;
+  padding: 15px;
+}
+
+.card {
+  background: #15151f;
+  border: 1px solid #292938;
+  border-radius: 20px;
+  padding: 25px;
+}
+
+.card h2 {
+  margin-top: 0;
+}
+
+.card p {
+  color: #aaa;
+}
+
+.upload-box {
+  margin-top: 25px;
+  min-height: 170px;
+  border: 2px dashed #555;
+  border-radius: 15px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.upload-box span {
+  font-size: 40px;
+  color: #e50914;
+}
+
+.upload-box small {
+  color: #999;
+}
+
+input[type=file] {
+  display: none;
+}
+
+#fileInfo {
+  margin-top: 15px;
+  overflow-wrap: anywhere;
+}
+
+button {
+  width: 100%;
+  margin-top: 20px;
+  padding: 16px;
+  background: #e50914;
+  border: 0;
+  border-radius: 12px;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+button:disabled {
+  opacity: .4;
+}
+
+.progress-track {
+  height: 10px;
+  background: #30303d;
+  border-radius: 20px;
+  overflow: hidden;
+  margin-top: 25px;
+}
+
+#progressBar {
+  height: 100%;
+  width: 0%;
+  background: #e50914;
+  transition: width .2s;
+}
+
+#progressText {
+  text-align: center;
+  font-size: 13px;
+}
+
+#result {
+  overflow-wrap: anywhere;
+  margin-top: 15px;
+  color: #75e6a1;
+}

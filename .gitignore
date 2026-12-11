@@ -1,0 +1,24 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+storage/uploads/*
+storage/outputs/*
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Local database
+storage/novaflix.db
+*.db
+
+# Temporary uploads and generated videos
+storage/uploads/*
+storage/outputs/*
+
+# Secrets
+.env
+.env.*
+!.env.example
+backend/*.backup
