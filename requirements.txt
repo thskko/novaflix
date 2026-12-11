@@ -1,3 +1,18 @@
 fastapi==0.115.12
 uvicorn[standard]==0.34.2
 python-multipart==0.0.20
+
+# AI transcription
+faster-whisper
+
+# AI recap generation
+google-genai
+
+# AI voice generation
+edge-tts
+
+# Subtitle processing
+srt
+
+# Async file operations
+aiofiles
