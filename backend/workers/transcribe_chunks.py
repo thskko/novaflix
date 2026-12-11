@@ -4,8 +4,15 @@ import sys
 import time
 import uuid
 from pathlib import Path
+
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+
 from urllib.request import Request, urlopen
 from urllib.error import HTTPError, URLError
+
+from backend.services.myanmar_text_correction import normalize_myanmar_text
 
 API_URL = os.getenv(
     "NOVAFLIX_API_URL",
@@ -52,15 +59,23 @@ def transcribe_chunk(path):
                 raise RuntimeError(str(result))
 
             transcription = result.get("transcription", {})
-            text = transcription.get("text", "").strip()
+            raw_text = transcription.get("text", "").strip()
 
-            if not text:
+            if not raw_text:
                 raise RuntimeError("ASR returned empty transcription")
+
+            correction = normalize_myanmar_text(raw_text)
 
             return {
                 "success": True,
                 "model": transcription.get("model"),
-                "text": text,
+                "raw_text": raw_text,
+                "text": correction["corrected_text"],
+                "correction": {
+                    "changed": correction["changed"],
+                    "review_required": correction["review_required"],
+                    "note": correction["note"]
+                },
                 "status": transcription.get("status", "")
             }
 
@@ -84,6 +99,7 @@ def main(manifest_path):
     )
 
     results = []
+    output_path = manifest_file.parent / "transcript.json"
 
     for chunk in manifest["chunks"]:
         index = chunk["index"] + 1
@@ -100,13 +116,16 @@ def main(manifest_path):
             "index": chunk["index"],
             "start_seconds": chunk["start_seconds"],
             "duration_seconds": chunk.get("duration_seconds"),
+            "raw_text": result["raw_text"],
             "text": result["text"],
+            "correction": result["correction"],
             "model": result["model"],
             "status": result["status"],
             "timestamps_available": False
         })
 
-        print("SUCCESS:", result["text"], flush=True)
+        print("ASR:", result["raw_text"], flush=True)
+        print("CORRECTED:", result["text"], flush=True)
 
         output = {
             "success": True,
@@ -118,7 +137,6 @@ def main(manifest_path):
             "results": results
         }
 
-        output_path = manifest_file.parent / "transcript.json"
         output_path.write_text(
             json.dumps(output, ensure_ascii=False, indent=2),
             encoding="utf-8"
