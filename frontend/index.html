@@ -1,77 +1,30 @@
 <!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#090711">
-  <title>NOVAFLIX — Every Movie. One Amazing Recap.</title>
-  <link rel="stylesheet" href="styles.css">
-</head>
-<body>
-  <div class="app-shell">
-    <aside class="sidebar" id="sidebar">
-      <a class="brand" href="#"><span class="brand-mark">N</span><span>NOVA<span class="brand-light">FLIX</span></span></a>
-      <div class="side-label">WORKSPACE</div>
-      <button class="nav-item active" data-view="home"><span>⌂</span> Home</button>
-      <button class="nav-item" data-view="movies"><span>▣</span> Discover movies</button>
-      <button class="nav-item" data-view="generator"><span>✦</span> AI Recap Studio <b class="new-pill">NEW</b></button>
-      <button class="nav-item" data-view="library"><span>▤</span> My recaps</button>
-      <div class="side-label second">YOUR SPACE</div>
-      <div class="side-note"><div class="note-icon">✧</div><b>Your next great story starts here.</b><p>Turn movies you have rights to use into engaging recaps.</p><button class="text-button" data-goto="generator">Create a recap <span>→</span></button></div>
-      <div class="sidebar-bottom"><div class="avatar">G</div><div><b>Guest Creator</b><small>Free workspace</small></div><span class="dots">•••</span></div>
-    </aside>
-
-    <main class="main">
-      <header class="topbar">
-        <a class="top-brand" href="#" data-goto="home"><span class="brand-mark">N</span><span>NOVA<span>FLIX</span></span></a>
-        <nav class="public-nav">
-          <button class="nav-item active" data-view="home">Home</button>
-          <button class="nav-item" data-view="movies">Movies</button>
-          <button class="nav-item" data-view="library">My Recaps</button>
-          <button class="nav-item studio-nav" data-view="generator">✦ AI Studio</button>
-        </nav>
-        <div class="top-actions"><span class="status-dot"></span><span class="status-text">Ready to create</span><button class="profile-btn">G</button></div>
-      </header>
-
-      <section class="view active" id="homeView">
-        <div class="welcome-row"><div><div class="eyebrow"><span class="spark">✦</span> YOUR AI STORY WORKSPACE</div><h1>Stories worth<br><em>replaying.</em></h1><p class="lead">Discover your next favorite film, or turn a movie into a recap that keeps everyone watching.</p><div class="hero-buttons"><button class="btn primary" data-goto="generator">✦ Create AI recap</button><button class="btn secondary" data-goto="movies">Explore movies <span>→</span></button></div></div>
-          <div class="hero-art"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="hero-glow"></div><div class="floating-card card-a"><span>✦ AI STORY</span><b>One film.<br>New perspective.</b></div><div class="floating-card card-b"><span class="mini-play">▶</span><div><b>Recap ready</b><small>Your next story awaits</small></div></div><div class="hero-monogram">N<span>.</span></div></div>
-        </div>
-        <div class="stats-grid" hidden><div class="stat"><span>✧</span><div><small>YOUR WORKSPACE</small><b>Creative mode</b></div></div><div class="stat"><span>◷</span><div><small>RECAPS CREATED</small><b id="recapCount">0</b></div></div><div class="stat"><span>⬆</span><div><small>UPLOAD STATUS</small><b>Ready when you are</b></div></div></div>
-        <div class="section-head"><div><div class="eyebrow">PICK YOUR NEXT STORY</div><h2>Explore the collection</h2></div><button class="link-button" data-goto="movies">View all movies <span>→</span></button></div>
-        <div class="movie-grid" id="homeMovies"></div>
-        <div class="bottom-cta"><div><span class="eyebrow">MADE FOR STORYTELLERS</span><h2>Your movie. Your vision.<br><em>Your recap.</em></h2><p>Start with a video you own or are authorized to use.</p></div><button class="btn primary" data-goto="generator">Open Recap Studio →</button></div>
-      </section>
-
-      <section class="view" id="moviesView">
-        <div class="page-heading"><div class="eyebrow">THE COLLECTION</div><h1>Find your <em>next story.</em></h1><p>Browse sample titles and explore by genre.</p></div>
-        <div class="search-row"><label class="search-box">⌕ <input id="movieSearch" placeholder="Search movies or genres..."></label><div class="filters" id="filters"><button class="filter active" data-filter="All">All</button><button class="filter" data-filter="Sci-Fi">Sci-Fi</button><button class="filter" data-filter="Drama">Drama</button><button class="filter" data-filter="Thriller">Thriller</button><button class="filter" data-filter="Adventure">Adventure</button></div></div>
-        <div class="movie-grid" id="allMovies"></div>
-      </section>
-
-      <section class="view" id="generatorView">
-        <div class="page-heading"><div class="eyebrow">✦ CREATIVE WORKSPACE</div><h1>AI Recap <em>Studio.</em></h1><p>Bring an authorized movie file and shape it into a story.</p></div>
-        <div class="studio-layout">
-          <div class="panel upload-panel"><div class="panel-title"><div><span class="step">01</span><h2>Upload your movie</h2></div><span class="optional">MP4 · MOV · MKV</span></div>
-            <label class="dropzone" id="dropzone"><input type="file" id="videoFile" accept="video/mp4,video/quicktime,video/x-matroska,video/*"><span class="upload-icon">↑</span><b>Drop your video here</b><span>or <u>browse files</u></span><small>Choose a video you own or have permission to edit.</small></label>
-            <div class="file-info" id="fileInfo" hidden><span>▣</span><div><b id="fileName">movie.mp4</b><small id="fileSize"></small></div><button id="removeFile" aria-label="Remove file">×</button></div>
-            <div class="panel-title settings-title"><div><span class="step">02</span><h2>Shape your recap</h2></div></div>
-            <div class="form-grid"><label>Recap language<select id="language"><option>English</option><option>မြန်မာ (Burmese)</option><option>ไทย (Thai)</option><option>Español</option></select></label><label>Voice style<select id="voice"><option>Warm storyteller</option><option>Energetic narrator</option><option>Cinematic</option><option>Calm documentary</option></select></label><label>Recap length<select id="duration"><option>5–8 minutes</option><option>8–12 minutes</option><option>12–20 minutes</option><option>Custom</option></select></label><label>Subtitles<select id="subtitles"><option>On</option><option>Off</option></select></label></div>
-            <label class="rights-check"><input type="checkbox" id="rights"> I own this video or have permission to create and publish an edited recap.</label>
-            <button class="btn primary generate-btn" id="generateBtn">✦ Prepare recap project</button><p class="fine-print">This starter workspace prepares a local project. AI analysis, voice generation and video rendering require backend services and API credentials.</p>
-          </div>
-          <aside class="panel workflow"><div class="eyebrow">HOW IT WORKS</div><h2>From film to<br><em>finished story.</em></h2><div class="workflow-step"><span>1</span><div><b>Scene analysis</b><small>Detect key moments and story beats.</small></div></div><div class="workflow-step"><span>2</span><div><b>Script generation</b><small>Build a clear, engaging narration.</small></div></div><div class="workflow-step"><span>3</span><div><b>Voice & subtitles</b><small>Choose narration and caption style.</small></div></div><div class="workflow-step"><span>4</span><div><b>Video rendering</b><small>Combine approved footage, voice and captions.</small></div></div><div class="secure-note">⌑ <span><b>Your content, your control.</b><small>Only upload material you are authorized to use.</small></span></div></aside>
-        </div>
-      </section>
-
-      <section class="view" id="libraryView">
-        <div class="page-heading"><div class="eyebrow">YOUR CREATIVE LIBRARY</div><h1>My <em>recaps.</em></h1><p>Your prepared recap projects live here on this device.</p></div>
-        <div id="libraryList" class="library-list"></div>
-      </section>
-      <footer><span class="brand-small">NOVAFLIX</span><span>Every Movie. One Amazing Recap.</span><span>© 2026 NOVAFLIX</span></footer>
-    </main>
-  </div>
-  <div class="toast" id="toast" role="status"></div>
-  <script src="app.js"></script>
-</body>
-</html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090711"><title>NOVAFLIX — Every Movie. One Amazing Recap.</title>
+<link rel="stylesheet" href="styles.css"></head><body>
+<main class="main">
+<header class="topbar">
+<a class="brand" href="#" data-goto="home"><b class="mark">N</b>NOVA<span>FLIX</span></a>
+<nav><button class="nav-item active" data-view="home">Home</button><button class="nav-item" data-view="movies">Movies</button><button class="nav-item" data-view="library">My Recaps</button><button class="nav-item studio" data-view="generator">AI Studio</button></nav>
+<div class="status"><i></i> Ready to create <b>G</b></div></header>
+<section class="view active" id="homeView"><div class="hero"><div><small>✦ YOUR AI STORY WORKSPACE</small><h1>Stories worth<br><em>replaying.</em></h1><p>Discover your next favorite film, or turn a movie you are authorized to use into an engaging recap.</p><button class="primary" data-goto="generator">Create AI recap</button> <button class="secondary" data-goto="movies">Explore movies →</button></div><div class="art"><div class="orbit"></div><strong>N<span>.</span></strong><label>AI STORY<br><b>One film.<br>New perspective.</b></label></div></div>
+<div class="section-head"><div><small>PICK YOUR NEXT STORY</small><h2>Explore the collection</h2></div><button class="text-btn" data-goto="movies">View all movies →</button></div><div class="grid" id="homeMovies"></div>
+<div class="cta"><div><small>MADE FOR STORYTELLERS</small><h2>Your movie. Your vision.<br><em>Your recap.</em></h2><p>Start with a video you own or are authorized to use.</p></div><button class="primary" data-goto="generator">Open Recap Studio</button></div></section>
+<section class="view" id="moviesView"><div class="heading"><small>THE COLLECTION</small><h1>Find your <em>next story.</em></h1><p>Browse sample titles and explore by genre.</p></div>
+<div class="search-row"><input id="movieSearch" type="search" placeholder="Search movies or genres..."><div class="filters"><button class="filter active" data-filter="All">All</button><button class="filter" data-filter="Sci-Fi">Sci-Fi</button><button class="filter" data-filter="Drama">Drama</button><button class="filter" data-filter="Thriller">Thriller</button><button class="filter" data-filter="Adventure">Adventure</button></div></div><div class="grid" id="allMovies"></div></section>
+<section class="view" id="generatorView"><div class="heading"><small>CREATIVE WORKSPACE</small><h1>AI Recap <em>Studio.</em></h1><p>Bring a video you own or are authorized to edit.</p></div><div class="studio-layout"><div class="panel">
+<div class="panel-title"><b>01 · Upload your video</b><small>MP4 · MOV · MKV</small></div>
+<label class="dropzone" id="dropzone"><input type="file" id="videoFile" accept="video/*"><b>⇧</b>Drop your video here<br><u>or browse files</u><small>Only use material you own or have permission to use.</small></label>
+<div class="file-info" id="fileInfo" hidden><span id="fileName"></span><small id="fileSize"></small><button id="removeFile" type="button">×</button></div>
+<div class="panel-title">02 · Shape your recap</div><div class="form-grid">
+<label>Recap language<select id="language"><option>English</option><option>မြန်မာ (Burmese)</option><option>Thai</option><option>Español</option></select></label>
+<label>Voice style<select id="voice"><option>Warm storyteller</option><option>Energetic narrator</option><option>Cinematic</option><option>Calm documentary</option></select></label>
+<label>Recap length<select id="duration"><option>5–8 minutes</option><option>8–12 minutes</option><option>12–20 minutes</option><option>Custom</option></select></label>
+<label>Subtitles<select id="subtitles"><option>On</option><option>Off</option></select></label></div>
+<label class="rights"><input type="checkbox" id="rights"> I own this video or have permission to create and publish an edited recap.</label>
+<button class="primary full" id="generateBtn">Prepare recap project</button>
+<p class="fine">This starter only saves project details in this browser. It does not upload the video or perform AI analysis, voice generation, subtitles or rendering.</p>
+</div><aside class="panel workflow"><small>HOW IT WILL WORK</small><h2>From film to<br><em>finished story.</em></h2><p>1 · Scene analysis</p><p>2 · Script generation</p><p>3 · Voice & subtitles</p><p>4 · Video rendering</p><hr><small>Editing does not guarantee avoiding copyright claims. Use authorized material only.</small></aside></div></section>
+<section class="view" id="libraryView"><div class="heading"><small>YOUR CREATIVE LIBRARY</small><h1>My <em>recaps.</em></h1><p>Prepared project records stored in this browser.</p></div><div id="libraryList" class="library"></div></section>
+<footer><b>NOVAFLIX</b><span>Every Movie. One Amazing Recap.</span><span>© 2026 NOVAFLIX</span></footer></main><div id="toast" class="toast" role="status"></div><script src="app.js"></script></body></html>
