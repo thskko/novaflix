@@ -7,6 +7,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from backend.database import get_connection, init_database
 from backend.uploads import router as upload_router
 from backend.transcription_api import router as transcription_router
+from backend.diagnostic_api import router as diagnostic_router
 
 APP_NAME = "NOVAFLIX OMEGA"
 VERSION = "1.1.0"
@@ -128,3 +129,4 @@ async def delete_project(project_id: str):
 app.include_router(upload_router)
 
 app.include_router(transcription_router)
+app.include_router(diagnostic_router)
