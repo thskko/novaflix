@@ -1,4 +1,4 @@
-const API_BASE = "http://127.0.0.1:8000";
+const API_BASE = "https://novaflix-api.onrender.com";
 const CHUNK_SIZE = 8 * 1024 * 1024;
 
 const fileInput = document.getElementById("videoFile");
