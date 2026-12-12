@@ -73,7 +73,12 @@ def transcribe_chunk(path):
                 "text": correction["corrected_text"],
                 "correction": {
                     "changed": correction["changed"],
+                    "correction_count": correction["correction_count"],
+                    "corrections_applied": correction["corrections_applied"],
+                    "suggestions_for_review": correction["suggestions_for_review"],
                     "review_required": correction["review_required"],
+                    "engine": correction["engine"],
+                    "rule_sections_loaded": correction["rule_sections_loaded"],
                     "note": correction["note"]
                 },
                 "status": transcription.get("status", "")
