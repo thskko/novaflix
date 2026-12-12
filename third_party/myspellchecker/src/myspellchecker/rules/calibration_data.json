@@ -1,0 +1,153 @@
+{
+  "version": 1,
+  "generated": "2026-04-08T05:56:29.561248+00:00",
+  "description": "Per-strategy calibration breakpoints and reliability weights for myspellchecker voting architecture.",
+  "calibrations": {
+    "NgramContextValidationStrategy": {
+      "method": "identity",
+      "x_thresholds": [
+        0.0,
+        1.0
+      ],
+      "y_thresholds": [
+        0.0,
+        1.0
+      ],
+      "n_samples": 1,
+      "n_positive": 1,
+      "n_negative": 0,
+      "raw_precision": 1.0,
+      "cv_brier": null,
+      "score_range": [
+        0.8359,
+        0.8359
+      ]
+    },
+    "OrthographyValidationStrategy": {
+      "method": "identity",
+      "x_thresholds": [
+        0.0,
+        1.0
+      ],
+      "y_thresholds": [
+        0.0,
+        1.0
+      ],
+      "n_samples": 1,
+      "n_positive": 1,
+      "n_negative": 0,
+      "raw_precision": 1.0,
+      "cv_brier": null,
+      "score_range": [
+        0.9249,
+        0.9249
+      ]
+    },
+    "POSSequenceValidationStrategy": {
+      "method": "temperature",
+      "T": 0.130935,
+      "x_thresholds": [
+        0.0,
+        0.05,
+        0.1,
+        0.15,
+        0.2,
+        0.25,
+        0.3,
+        0.35,
+        0.4,
+        0.45,
+        0.5,
+        0.55,
+        0.6,
+        0.65,
+        0.7,
+        0.75,
+        0.8,
+        0.85,
+        0.9,
+        0.95,
+        1.0
+      ],
+      "y_thresholds": [
+        0.0,
+        0.0,
+        0.0,
+        2e-06,
+        2.5e-05,
+        0.000227,
+        0.001545,
+        0.008768,
+        0.043244,
+        0.177613,
+        0.5,
+        0.822387,
+        0.956756,
+        0.991232,
+        0.998455,
+        0.999773,
+        0.999975,
+        0.999998,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "n_samples": 109,
+      "n_positive": 6,
+      "n_negative": 103,
+      "raw_precision": 0.055,
+      "cv_brier": 0.0521,
+      "score_range": [
+        0.408,
+        0.408
+      ]
+    },
+    "SemanticValidationStrategy": {
+      "method": "identity",
+      "x_thresholds": [
+        0.0,
+        1.0
+      ],
+      "y_thresholds": [
+        0.0,
+        1.0
+      ],
+      "n_samples": 4,
+      "n_positive": 0,
+      "n_negative": 4,
+      "raw_precision": 0.0,
+      "cv_brier": null,
+      "score_range": [
+        0.52,
+        0.52
+      ]
+    },
+    "StatisticalConfusableStrategy": {
+      "method": "identity",
+      "x_thresholds": [
+        0.0,
+        1.0
+      ],
+      "y_thresholds": [
+        0.0,
+        1.0
+      ],
+      "n_samples": 3,
+      "n_positive": 2,
+      "n_negative": 1,
+      "raw_precision": 0.6667,
+      "cv_brier": null,
+      "score_range": [
+        0.7828,
+        0.8455
+      ]
+    }
+  },
+  "reliability_weights": {
+    "POSSequenceValidationStrategy": 0.0708,
+    "StatisticalConfusableStrategy": 0.5714,
+    "NgramContextValidationStrategy": 0.6,
+    "SemanticValidationStrategy": 0.25,
+    "OrthographyValidationStrategy": 0.6
+  }
+}
