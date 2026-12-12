@@ -43,6 +43,27 @@ def init_database():
         """)
 
         conn.execute("""
+            CREATE TABLE IF NOT EXISTS recap_jobs (
+                id TEXT PRIMARY KEY,
+                upload_id TEXT,
+                project_id TEXT,
+                status TEXT DEFAULT 'queued',
+                progress INTEGER DEFAULT 0,
+                current_step TEXT DEFAULT 'queued',
+                input_path TEXT,
+                output_path TEXT,
+                error TEXT,
+                created_at TEXT NOT NULL,
+                updated_at TEXT NOT NULL
+            )
+        """)
+
+        conn.execute("""
+            CREATE INDEX IF NOT EXISTS idx_recap_jobs_status
+            ON recap_jobs(status)
+        """)
+
+        conn.execute("""
             CREATE INDEX IF NOT EXISTS idx_projects_created_at
             ON projects(created_at)
         """)

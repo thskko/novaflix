@@ -10,6 +10,7 @@ from backend.transcription_api import router as transcription_router
 from backend.diagnostic_api import router as diagnostic_router
 from backend.turbo_api import router as turbo_router
 from backend.myanmar_asr_api import router as myanmar_asr_router
+from backend.recap_api import router as recap_router
 
 APP_NAME = "NOVAFLIX OMEGA"
 VERSION = "1.1.0"
@@ -134,3 +135,5 @@ app.include_router(transcription_router)
 app.include_router(diagnostic_router)
 app.include_router(turbo_router)
 app.include_router(myanmar_asr_router)
+
+app.include_router(recap_router)

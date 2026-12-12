@@ -6,8 +6,9 @@ import shutil
 from pathlib import Path
 from datetime import datetime, timezone
 
-from fastapi import APIRouter, HTTPException, Request
+from fastapi import APIRouter, BackgroundTasks, HTTPException, Request
 from backend.database import get_connection
+from backend.workers.recap_worker import process_recap_job
 
 router = APIRouter(prefix="/api/uploads", tags=["Video Upload"])
 
@@ -204,7 +205,7 @@ async def upload_status(upload_id: str):
 
 
 @router.post("/{upload_id}/complete")
-async def complete_upload(upload_id: str):
+async def complete_upload(upload_id: str, background_tasks: BackgroundTasks):
     upload_id = validate_upload_id(upload_id)
     session = get_session(upload_id)
 
@@ -269,10 +270,33 @@ async def complete_upload(upload_id: str):
     finally:
         shutil.rmtree(folder, ignore_errors=True)
 
+    job_id = str(uuid.uuid4())
+    timestamp = datetime.now(timezone.utc).isoformat()
+
+    with get_connection() as conn:
+        existing = conn.execute(
+            "SELECT id FROM recap_jobs WHERE upload_id = ? ORDER BY created_at DESC LIMIT 1",
+            (upload_id,)
+        ).fetchone()
+
+        if existing:
+            job_id = existing["id"]
+        else:
+            conn.execute("""
+                INSERT INTO recap_jobs
+                (id, upload_id, status, progress, current_step,
+                 input_path, created_at, updated_at)
+                VALUES (?, ?, 'queued', 0, 'queued', ?, ?, ?)
+            """, (job_id, upload_id, str(output_path), timestamp, timestamp))
+
+    background_tasks.add_task(process_recap_job, job_id)
+
     return {
         "success": True,
         "status": "completed",
         "filename": session["filename"],
         "size": total_written,
-        "file_path": str(output_path)
+        "file_path": str(output_path),
+        "recap_job_id": job_id,
+        "recap_status": "queued"
     }
